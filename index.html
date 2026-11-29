@@ -101,7 +101,9 @@ legend{padding:0}
 .pill-tag .glyph .i{width:15px;height:15px}
 .hero h1{font-size:clamp(42px,5.4vw,72px);font-weight:800;letter-spacing:-.035em;line-height:1.02;margin:22px 0 0}
 .lede{font-size:clamp(18px,1.6vw,20px);color:var(--ink-2);max-width:46ch}
-.hero-side .cta-row{margin-top:26px}
+.hero-side .cta-row{margin-top:26px;max-width:520px}
+.hero-side .cta-row .btn{flex:1 1 auto}
+.hero-side .cta-row .btn-primary{flex-basis:100%}
 .hero-side .trust{margin-top:24px}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin:30px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--muted);font-weight:500}
@@ -438,6 +440,68 @@ legend{padding:0}
 .center-cta{display:flex;justify-content:center;margin-top:52px}
 
 
+/* Try it: Live lookup on a real badge */
+.try-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(20px,3vw,36px);align-items:start}
+.try-card{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,2.6vw,28px);box-shadow:var(--shadow);min-width:0}
+.drop{position:relative;border:2px dashed var(--line);border-radius:20px;background:var(--surface-2);transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--gold);background:var(--cream-2)}
+.drop:focus-within{outline:3px solid var(--gold);outline-offset:3px}
+.drop label{display:flex;flex-direction:column;align-items:center;gap:4px;padding:34px 18px 30px;text-align:center;cursor:pointer}
+.drop-ic{width:56px;height:56px;border-radius:16px;background:var(--gold);color:var(--gold-ink);display:grid;place-items:center;margin-bottom:10px}
+.drop-ic .i{width:26px;height:26px}
+.drop b{font-size:17px}
+.drop small{font-size:14px;color:var(--muted)}
+.try-shot{position:relative;width:fit-content;max-width:100%;margin:0 auto;border-radius:16px;overflow:hidden;background:var(--tile)}
+.try-shot img{display:block;max-width:100%;max-height:340px;width:auto;height:auto}
+.tl-reticle{position:absolute;border:3px solid var(--live);border-radius:10px;box-shadow:0 0 0 9999px rgba(8,16,13,.38);pointer-events:none}
+.tl-scan{position:absolute;left:0;right:0;top:0;height:3px;background:var(--live);box-shadow:0 0 12px var(--live);opacity:0;pointer-events:none}
+.try-shot.reading .tl-scan{animation:tlscan 1.4s ease-in-out infinite}
+.tl-bar{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--live);transition:width .2s}
+.try-alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin-top:16px;color:var(--muted);font-size:14.5px}
+.tl-form{display:grid;gap:12px;margin-top:18px}
+.tl-form .lbl{margin-bottom:6px}
+.tl-form .input{height:46px}
+.tl-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.tl-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.tl-msg{margin-top:14px;font-size:14.5px;color:var(--ink-2);background:var(--cream-2);border:1px solid var(--safe-line);border-radius:12px;padding:10px 12px}
+.tl-privacy{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:13.5px;color:var(--muted);line-height:1.45}
+.tl-privacy .i{width:18px;height:18px;color:var(--safe);margin-top:1px}
+.earcard.plain{margin-top:0;box-shadow:none}
+.earcard.plain::before{display:none}
+.tl-empty{margin:18px 4px 0;padding:0;list-style:none;display:grid;gap:10px}
+.tl-empty li{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink-2)}
+.tl-empty .i{width:18px;height:18px;margin-top:3px;color:var(--gold-text);stroke-width:2.5}
+.tl-result{margin-top:18px}
+.tl-head{display:flex;align-items:center;gap:14px}
+.tl-head .avatar{width:52px;height:52px;font-size:18px}
+.tl-head > div{min-width:0}
+.tl-head h3{font-size:22px;overflow-wrap:anywhere}
+.tl-head p{font-size:14.5px;color:var(--muted);line-height:1.4}
+.tl-pill{flex:none;margin-left:auto;font-size:12.5px;font-weight:700;border-radius:999px;padding:5px 10px;background:var(--tile);color:var(--ink-2);white-space:nowrap}
+.tl-pill[data-s="confirmed"]{background:var(--safe-tint);color:var(--safe-text);box-shadow:inset 0 0 0 1px var(--safe-line)}
+.tl-summary{margin-top:14px;font-size:15px;color:var(--ink-2)}
+.tl-facts{margin:14px 0 0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tl-facts > div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:10px 14px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45}
+.tl-facts > div:first-child{border-top:0}
+.tl-facts dt{color:var(--muted);font-weight:600}
+.tl-facts dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
+.tl-facts a{color:var(--gold-text)}
+.tl-topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tl-topics span{font-size:13px;font-weight:600;background:var(--cream);color:var(--ink-2);border-radius:8px;padding:6px 10px}
+.tl-note{margin-top:12px;font-size:14px;color:var(--muted)}
+.tl-sources{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tl-sources a{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);font-size:13.5px;font-weight:600;text-decoration:none;color:var(--ink-2)}
+.tl-sources a:hover{border-color:var(--gold)}
+.tl-sources .i{width:14px;height:14px}
+.tl-others{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.tl-others > p{font-size:14px;color:var(--muted);margin-bottom:4px}
+.tl-others button{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:9px 12px;margin-top:6px;cursor:pointer;font-size:14.5px;font-weight:600;color:var(--ink)}
+.tl-others button:hover{border-color:var(--gold)}
+.tl-others button small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;overflow-wrap:anywhere}
+@keyframes tlscan{0%{top:4%;opacity:0}15%,85%{opacity:.9}100%{top:96%;opacity:0}}
+@media (max-width:900px){.try-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.tl-2{grid-template-columns:minmax(0,1fr)}.tl-facts > div{grid-template-columns:minmax(0,1fr);gap:2px}.tl-head{flex-wrap:wrap}.tl-pill{margin-left:0}}
+
 /* Privacy promise in the hero */
 .hero-privacy{display:flex;gap:14px;align-items:flex-start;margin-top:26px;padding:16px 18px;border-radius:18px;background:var(--safe-tint);border:1px solid var(--safe-line);max-width:560px}
 .hp-ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--safe);color:#fff;display:grid;place-items:center}
@@ -715,6 +779,7 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:40px;cursor:p
     <nav aria-label="Primary">
       <ul class="nav-links">
         <li><a href="#demo" data-watch="nav">Demo</a></li>
+        <li><a href="#try" data-track="nav_try">Try it</a></li>
         <li><a href="#how">How it works</a></li>
         <li><a href="#promise">Privacy</a></li>
         <li><a href="#pricing">Pricing</a></li>
@@ -746,6 +811,10 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:40px;cursor:p
         <a class="btn btn-ghost" href="#demo" data-watch="hero">
           <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg>
           Watch the demo<span class="watch-len" data-video-len></span>
+        </a>
+        <a class="btn btn-ghost" href="#try" data-track="hero_try">
+          <svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M15 10h3M15 14h3M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2"/></svg>
+          Try it on a badge
         </a>
       </div>
       <div class="hero-privacy">
@@ -1011,6 +1080,90 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:40px;cursor:p
     <div class="demo-after">
       <p>Want this at your next career fair or conference?</p>
       <a class="btn btn-primary" href="#signup" data-intent="waitlist" data-track="demo_cta">Join the waitlist</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRY IT: LIVE LOOKUP ON A REAL BADGE (settings: CONFIG.LOOKUP at the bottom of this file) ================= -->
+<section class="section" id="try" aria-labelledby="try-heading">
+  <div class="wrap">
+    <div class="head center">
+      <h2 id="try-heading">Try Live lookup on a real badge.</h2>
+      <p>Upload a photo of a name badge. Your browser reads the name, checks public professional sources, and plays the brief you'd hear through the glasses.</p>
+    </div>
+    <div class="try-grid">
+      <div class="try-card">
+        <div class="drop" id="tl-drop">
+          <input class="sr-only" type="file" id="tl-file" accept="image/*">
+          <label for="tl-file">
+            <span class="drop-ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M15 10h3M15 14h3M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2"/></svg></span>
+            <b>Upload or snap a badge photo</b>
+            <small>Drop an image here, paste one, or choose a file</small>
+          </label>
+        </div>
+        <figure class="try-shot" id="tl-shot" hidden>
+          <img id="tl-img" alt="The badge photo you chose">
+          <span class="tl-reticle" id="tl-reticle" hidden></span>
+          <span class="tl-scan" aria-hidden="true"></span>
+          <span class="tl-bar" id="tl-bar" aria-hidden="true"></span>
+        </figure>
+        <div class="try-alt">
+          <button class="btn btn-ghost btn-sm" type="button" id="tl-sample">Try a sample badge</button>
+          <span id="tl-or">or</span>
+          <button class="link-btn sm" type="button" id="tl-type">type a name instead</button>
+          <button class="link-btn sm" type="button" id="tl-another" hidden>Use another photo</button>
+        </div>
+        <p class="tl-msg" id="tl-msg" role="status" hidden></p>
+        <form class="tl-form" id="tl-form" hidden>
+          <div>
+            <label class="lbl" for="tl-name">Name</label>
+            <input class="input" id="tl-name" name="name" required autocomplete="off" spellcheck="false" maxlength="80">
+          </div>
+          <div class="tl-2">
+            <div><label class="lbl" for="tl-role">Title<em>Optional</em></label><input class="input" id="tl-role" name="title" autocomplete="off" maxlength="80"></div>
+            <div><label class="lbl" for="tl-org">Organization<em>Helps confirm</em></label><input class="input" id="tl-org" name="org" autocomplete="off" maxlength="100"></div>
+          </div>
+          <div class="tl-actions">
+            <button class="btn btn-primary btn-sm" type="submit">Look up</button>
+            <button class="link-btn sm" type="button" id="tl-reset">Start over</button>
+          </div>
+        </form>
+        <p class="tl-privacy"><svg class="i" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>Your photo never leaves this device. Only the name and organization are sent, to public sources like <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a>, <a href="https://www.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a> and <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>, and nothing is saved. No faces are analyzed.<span id="tl-optout-wrap" hidden> <a id="tl-optout" href="#">Opt out of lookups</a>.</span></span></p>
+      </div>
+
+      <div class="try-card">
+        <div class="earcard plain" id="tl-ear" data-state="idle">
+          <div class="ec-head">
+            <span class="ec-ic"><svg class="i" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></span>
+            <div class="ec-title"><b>In your ear</b><span id="tl-status">Upload a badge to hear who it is.</span></div>
+            <button class="ec-play" id="tl-play" type="button" title="Play the brief out loud on this device" disabled><svg class="i" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span id="tl-play-label">Hear it</span></button>
+          </div>
+          <div class="ec-wave" id="tl-wave" aria-hidden="true"></div>
+          <div class="ec-sk" aria-hidden="true"><span style="width:92%"></span><span style="width:68%"></span></div>
+          <p class="ec-text" id="tl-text" aria-live="polite"></p>
+        </div>
+        <ul class="tl-empty" id="tl-empty">
+          <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Their current role, and where they worked before</li>
+          <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Their latest public work: a project, a paper, or a recent move</li>
+          <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>A clear label when a match isn't confirmed, and a link to every source</li>
+        </ul>
+        <div class="tl-result" id="tl-result" hidden>
+          <div class="tl-head">
+            <span class="avatar lg" id="tl-avatar"></span>
+            <div><h3 id="tl-who"></h3><p id="tl-headline"></p></div>
+            <span class="tl-pill" id="tl-pill"></span>
+          </div>
+          <p class="tl-summary" id="tl-summary" hidden></p>
+          <dl class="tl-facts" id="tl-facts"></dl>
+          <div class="tl-topics" id="tl-topics" aria-label="Research topics"></div>
+          <p class="tl-note" id="tl-note"></p>
+          <div class="tl-sources" id="tl-sources"></div>
+          <div class="tl-others" id="tl-others" hidden>
+            <p id="tl-others-head">Not them? Other people with this name:</p>
+            <div id="tl-other-list"></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1550,8 +1703,8 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:40px;cursor:p
   </ol>
   <p class="sh-note">Anyone can opt out of appearing in lookups, and you can turn Live lookup off in the app.</p>
   <div class="sh-actions">
-    <a class="btn btn-primary" href="#signup" data-sheet-cta="join" data-intent="waitlist">Join the waitlist</a>
-    <a class="btn btn-ghost" href="#pricing" data-sheet-cta="pricing">See pricing</a>
+    <a class="btn btn-primary" href="#try" data-sheet-cta="try">Try it on a real badge</a>
+    <a class="btn btn-ghost" href="#signup" data-sheet-cta="join" data-intent="waitlist">Join the waitlist</a>
   </div>
 </template>
 
@@ -1657,6 +1810,17 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:40px;cursor:p
     },
     // Set to false to hide all prices (for example while running the pricing survey, to avoid anchoring).
     SHOW_PRICES: true,
+
+    // "Try Live lookup" section: reads a badge photo in the browser, then checks OpenAlex (research profiles) and Wikipedia.
+    LOOKUP: {
+      // Optional. Leave "" so each visitor uses OpenAlex's free no-key allowance, which is counted per visitor.
+      // A key pasted here is visible in the page source and shared by every visitor ($1/day of free usage).
+      OPENALEX_KEY: "",
+      // People who asked not to appear in lookups. Matching names are never searched, e.g. ["Jane Doe", "John Smith"].
+      OPT_OUT: [],
+      // Where people can ask to opt out: a "mailto:you@school.edu" or a form link. "" hides the link.
+      OPT_OUT_LINK: "",
+    },
   };
   /*  Google Sheets setup (free, lands every sign-up in a spreadsheet):
       1. New Google Sheet > Extensions > Apps Script, paste:
@@ -2198,7 +2362,7 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:40px;cursor:p
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
       if (e.isIntersecting && !seen.has(e.target.id)) { seen.add(e.target.id); track("view_" + e.target.id); }
     }), { threshold: 0.3 });
-    ["promise", "demo", "how", "privacy", "pricing", "signup", "faq"].forEach((id) => $(id) && io.observe($(id)));
+    ["promise", "demo", "try", "how", "privacy", "pricing", "signup", "faq"].forEach((id) => $(id) && io.observe($(id)));
   }
 
   /* ---------- Sign-up ---------- */
@@ -2427,6 +2591,882 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:40px;cursor:p
   }
   wirePoll("[data-comfort]", "comfort", "comfort_vote", "answer");
   wirePoll("[data-feature]", "feature", "feature_vote", "feature");
+
+  /* ---------- Try it: Live lookup on a real badge ---------- */
+  {
+    /* Badge reading core: shared by the page and the node tests. No DOM access here. */
+
+    const BADGE_LABEL = /^(hello|hi|my name is|hello my name is|hello,? my name is|name|visitor|guest|attendee|speaker|keynote|exhibitor|staff|volunteer|press|media|sponsor|organizer|organiser|vip|panelist|moderator|member|delegate|participant|all access|badge|welcome|faculty|crew|judge|mentor)$/i;
+    const EVENT_HINT = /\b(conference|summit|expo|fair|symposium|workshop|meetup|forum|congress|convention|annual|hackathon|career|week|20\d\d)\b/i;
+    const ORG_HINT = /\b(universit(y|ies)|univ|institute|institut|college|school|labs?|laborator(y|ies)|inc|llc|ltd|gmbh|corp|corporation|company|technologies|technology|tech|systems|group|cent(er|re)|foundation|hospital|clinic|department|dept|partners|ventures|capital|studios?|agency|bank|google|microsoft|amazon|meta|apple|nvidia|amd|intel|ibm|qualcomm|tesla|samsung|adobe|oracle|deloitte|mckinsey|mit|caltech|cmu|ucla|nyu|usc|nasa)\b/i;
+    const ROLE_HINT = /\b(engineer(ing)?|scientist|student|professor|prof|director|manager|recruiter|recruiting|researcher|phd|ph\.?d|postdoc|post-doc|postdoctoral|intern|analyst|lead|head|vp|vice|president|chief|founder|co-founder|ceo|cto|cfo|coo|designer|developer|fellow|lecturer|associate|assistant|candidate|chair|dean|officer|consultant|specialist|architect|advisor|adviser|partner|coordinator|representative|talent|hr|undergraduate|graduate|masters?|scholar|executive|principal|senior|sr|junior|jr)\b/i;
+    const SMALL_WORDS = new Set(["of", "and", "the", "for", "at", "in", "on", "de", "la", "du", "van", "von", "der", "da"]);
+
+    function cleanLine(t) {
+      return String(t || "")
+        .replace(/[|_~^`*#<>«»“”"©®™•·]/g, " ")
+        .replace(/[‘’]/g, "'")
+        .replace(/\s+/g, " ")
+        .replace(/^[^\p{L}\d]+|[^\p{L}\d.)]+$/gu, "")
+        .trim();
+    }
+    function isUpper(s) { return s === s.toUpperCase() && s !== s.toLowerCase(); }
+    function titleWord(w, i) {
+      if (!w) return w;
+      const lw = w.toLowerCase();
+      if (i > 0 && SMALL_WORDS.has(lw)) return lw;
+      return lw.replace(/(^|[-'])(\p{L})/gu, (m, p, c) => p + c.toUpperCase());
+    }
+    // "HARVEY SPECTER" -> "Harvey Specter"; leaves mixed case alone.
+    function tidyName(s) {
+      return s.split(" ").map((t, i) => {
+        if (i > 0 && SMALL_WORDS.has(t.toLowerCase())) return t.toLowerCase();
+        return isUpper(t) && t.replace(/[^\p{L}]/gu, "").length > 1 || /^\p{Ll}/u.test(t) ? titleWord(t, i) : t;
+      }).join(" ");
+    }
+    // "GEORGIA INSTITUTE OF TECHNOLOGY" -> "Georgia Institute of Technology", but keeps acronyms like "AMD" or "MIT".
+    function tidyOrg(s) {
+      if (!isUpper(s)) return s;
+      const words = s.split(" ");
+      if (words.length === 1) return s; // brand names like NVIDIA or AMD
+      return words.map((w, i) => (w.replace(/[^\p{L}]/gu, "").length <= 3 && !SMALL_WORDS.has(w.toLowerCase()) ? w : titleWord(w, i))).join(" ");
+    }
+    function median(a) {
+      if (!a.length) return 0;
+      const s = [...a].sort((x, y) => x - y);
+      return s[Math.floor(s.length / 2)];
+    }
+
+    // Flattens Tesseract.js output (v5 `lines`, or v6+ `blocks` tree) into [{text, conf, h, bbox}] in reading order.
+    function linesFromOCR(data) {
+      let raw = Array.isArray(data && data.lines) ? data.lines : [];
+      if (!raw.length && data && Array.isArray(data.blocks)) {
+        data.blocks.forEach((b) => (b.paragraphs || []).forEach((p) => (p.lines || []).forEach((l) => raw.push(l))));
+      }
+      return raw
+        .map((l) => {
+          const words = (l.words || []).filter((w) => w.text && w.text.trim());
+          const h = median(words.map((w) => w.bbox.y1 - w.bbox.y0)) || (l.bbox.y1 - l.bbox.y0);
+          return { text: cleanLine(l.text), conf: l.confidence, h, bbox: l.bbox };
+        })
+        .filter((l) => {
+          const letters = (l.text.match(/\p{L}/gu) || []).length;
+          return letters >= 2 && letters / l.text.replace(/\s/g, "").length >= 0.6 && l.conf >= (letters <= 4 ? 70 : 45);
+        })
+        .sort((a, b) => a.bbox.y0 - b.bbox.y0);
+    }
+
+    const LOCATION = /^\p{Lu}\p{Ll}+(?: \p{Lu}\p{Ll}+)?,\s*\p{Lu}{2}$/u, PRONOUNS = /^(she|he|they)\s*\/\s*(her|him|them|they)$/i;
+    const SKIP_LINE = { test: (t) => LOCATION.test(t) || PRONOUNS.test(t) };
+    // Is a line a job title or an organization? "Lab Manager" is a title, "Intel Labs" an organization.
+    function lineKind(text) {
+      const role = ROLE_HINT.test(text), org = ORG_HINT.test(text);
+      if (role && !org) return "role";
+      if (org && !role) return "org";
+      if (role && org) return ROLE_HINT.test(text.split(" ").pop()) ? "role" : "org";
+      return "other";
+    }
+
+    function nameLike(text) {
+      const tokens = text.split(" ");
+      if (tokens.length < 2 || tokens.length > 4 || text.length > 42) return false;
+      if (/\d/.test(text)) return false;
+      if (!tokens.every((t) => /^\p{L}[\p{L}'.\-]*$/u.test(t))) return false;
+      return tokens.filter((t) => t.replace(/[^\p{L}]/gu, "").length >= 2).length >= 2;
+    }
+
+    // Picks the person's name (usually the biggest text), plus a title and organization from the other lines.
+    function parseBadge(lines) {
+      const usable = lines.filter((l) => !BADGE_LABEL.test(l.text));
+      if (!usable.length) return { name: "", title: "", org: "", nameBox: null };
+      const maxH = Math.max(...usable.map((l) => l.h));
+
+      // A first and last name printed on two lines of the same size: join them.
+      const cands = usable.map((l, i) => ({ ...l, i, span: [i] }));
+      for (let i = 0; i < usable.length - 1; i++) {
+        const a = usable[i], b = usable[i + 1];
+        const one = (s) => /^\p{L}[\p{L}'\-]+$/u.test(s);
+        if (one(a.text) && one(b.text) && Math.abs(a.h - b.h) / Math.max(a.h, b.h) < 0.2 && !ORG_HINT.test(a.text + " " + b.text)) {
+          cands.push({ text: a.text + " " + b.text, conf: Math.min(a.conf, b.conf), h: (a.h + b.h) / 2, i, span: [i, i + 1],
+            bbox: { x0: Math.min(a.bbox.x0, b.bbox.x0), y0: a.bbox.y0, x1: Math.max(a.bbox.x1, b.bbox.x1), y1: b.bbox.y1 } });
+        }
+      }
+      let best = null;
+      cands.forEach((c) => {
+        if (!nameLike(c.text) || EVENT_HINT.test(c.text)) return;
+        let s = (c.h / maxH) * 3 + c.conf / 100;
+        if (ORG_HINT.test(c.text)) s -= 2;
+        if (ROLE_HINT.test(c.text)) s -= 1.5;
+        if (SKIP_LINE.test(c.text)) s -= 3;
+        if (c.text.split(" ").length <= 3) s += 0.3;
+        if (!best || s > best.s) best = { ...c, s };
+      });
+      if (!best) return { name: "", title: "", org: "", nameBox: null, lines: usable.map((l) => l.text) };
+
+      // Everything except the name, nearest lines first.
+      const rest = usable
+        .map((l, i) => ({ ...l, i }))
+        .filter((l) => !best.span.includes(l.i) && !EVENT_HINT.test(l.text) && l.text.length >= 2)
+        .sort((a, b) => (a.i > best.i ? 0 : 1) - (b.i > best.i ? 0 : 1) || Math.abs(a.i - best.i) - Math.abs(b.i - best.i));
+      let title = "", org = "";
+      for (const l of rest) {
+        if (SKIP_LINE.test(l.text)) continue;
+        const parts = l.text.split(/\s*(?:,|\||\u2014|\u2013| - | @ | at )\s*/i).filter(Boolean);
+        if (parts.length >= 2 && lineKind(parts[0]) === "role") {
+          if (!title) title = parts[0];
+          if (!org) org = parts.slice(1).join(", ");
+          continue;
+        }
+        if (parts.length >= 2 && lineKind(parts[parts.length - 1]) === "role" && lineKind(parts[0]) !== "role") {
+          if (!org) org = parts[0];
+          if (!title) title = parts.slice(1).join(", ");
+          continue;
+        }
+        const k = lineKind(l.text);
+        if (k === "role") { if (!title) title = l.text; }
+        else if (!org) org = l.text;
+      }
+      return { name: tidyName(best.text), nameConf: best.conf, title: tidyOrg(title), org: tidyOrg(org), nameBox: best.bbox, lines: usable.map((l) => l.text) };
+    }
+
+    // Draws a conference badge, used for the "Try a sample badge" button.
+    function drawBadge(ctx, W, H, b, opts = {}) {
+      const font = opts.font || "Inter, system-ui, sans-serif";
+      const head = opts.headFont || font;
+      ctx.save();
+      ctx.fillStyle = "#DCE3DF"; ctx.fillRect(0, 0, W, H);
+      const g = ctx.createRadialGradient(W * 0.5, H * 0.4, 50, W * 0.5, H * 0.5, W * 0.7);
+      g.addColorStop(0, "rgba(255,255,255,.55)"); g.addColorStop(1, "rgba(0,0,0,.08)");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      // lanyard
+      ctx.fillStyle = "#1FB57E";
+      ctx.beginPath(); ctx.moveTo(W * 0.40, 0); ctx.lineTo(W * 0.46, H * 0.16); ctx.lineTo(W * 0.49, H * 0.16); ctx.lineTo(W * 0.45, 0); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(W * 0.60, 0); ctx.lineTo(W * 0.54, H * 0.16); ctx.lineTo(W * 0.51, H * 0.16); ctx.lineTo(W * 0.55, 0); ctx.fill();
+      ctx.translate(W / 2, H / 2 + H * 0.04);
+      ctx.rotate((opts.tilt ?? -1.6) * Math.PI / 180);
+      const cw = W * 0.74, ch = H * 0.74, x = -cw / 2, y = -ch / 2, r = 22;
+      const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
+      ctx.shadowColor = "rgba(17,32,27,.28)"; ctx.shadowBlur = 30; ctx.shadowOffsetY = 12;
+      ctx.fillStyle = "#FFFFFF"; rr(x, y, cw, ch, r); ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.save(); rr(x, y, cw, ch, r); ctx.clip();
+      ctx.fillStyle = "#1D3A33"; ctx.fillRect(x, y, cw, ch * 0.24);
+      ctx.fillStyle = "#1FB57E"; ctx.fillRect(x, y + ch * 0.24, cw, ch * 0.025);
+      if (b.ribbon) { ctx.fillStyle = "#0F6E56"; ctx.fillRect(x, y + ch * 0.84, cw, ch * 0.16); }
+      ctx.restore();
+      ctx.fillStyle = "#DCE3DF"; rr(-cw * 0.07, y + ch * 0.05, cw * 0.14, ch * 0.045, 8); ctx.fill();
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillStyle = "#FFFFFF"; ctx.font = `700 ${Math.round(ch * 0.07)}px ${head}`;
+      ctx.fillText(b.event || "", 0, y + ch * 0.155);
+      ctx.fillStyle = "#11201B"; ctx.font = `800 ${Math.round(ch * 0.135)}px ${head}`;
+      ctx.fillText(b.name, 0, y + ch * 0.45);
+      ctx.fillStyle = "#34433D"; ctx.font = `500 ${Math.round(ch * 0.068)}px ${font}`;
+      if (b.title) ctx.fillText(b.title, 0, y + ch * 0.6);
+      ctx.fillStyle = "#5F6E68"; ctx.font = `600 ${Math.round(ch * 0.068)}px ${font}`;
+      if (b.org) ctx.fillText(b.org, 0, y + ch * 0.7);
+      if (b.ribbon) { ctx.fillStyle = "#FFFFFF"; ctx.font = `800 ${Math.round(ch * 0.065)}px ${font}`; ctx.fillText(b.ribbon, 0, y + ch * 0.92); }
+      ctx.restore();
+    }
+
+
+
+    // Rotates a canvas by `deg`, growing it so no corner is cut off. `make(w, h)` returns a new canvas.
+    function rotateCanvas(src, deg, make) {
+      const a = deg * Math.PI / 180, cos = Math.abs(Math.cos(a)), sin = Math.abs(Math.sin(a));
+      const w = Math.round(src.width * cos + src.height * sin), h = Math.round(src.width * sin + src.height * cos);
+      const out = make(w, h), ctx = out.getContext("2d");
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
+      ctx.translate(w / 2, h / 2); ctx.rotate(a); ctx.drawImage(src, -src.width / 2, -src.height / 2);
+      return out;
+    }
+    // Maps a box found on the rotated canvas back to the original image: center, size and angle.
+    function unrotateBox(box, deg, src, rot) {
+      const a = -deg * Math.PI / 180;
+      const cx = (box.x0 + box.x1) / 2 - rot.width / 2, cy = (box.y0 + box.y1) / 2 - rot.height / 2;
+      return {
+        cx: cx * Math.cos(a) - cy * Math.sin(a) + src.width / 2,
+        cy: cx * Math.sin(a) + cy * Math.cos(a) + src.height / 2,
+        w: box.x1 - box.x0, h: box.y1 - box.y0, angle: -deg,
+      };
+    }
+    // Reads a badge. Badges in photos are often tilted, so if the first pass finds no clear name, it straightens and retries.
+    // `recognize(canvas)` returns Tesseract's `data`; `onPass(i)` reports progress.
+    async function readBadge(src, { recognize, make, onPass = () => {} }) {
+      let best = null;
+      const angles = [0, -6, 6, -12, 12];
+      for (let k = 0; k < angles.length; k++) {
+        onPass(k);
+        const deg = angles[k], img = deg ? rotateCanvas(src, deg, make) : src;
+        const data = await recognize(img);
+        const r = parseBadge(linesFromOCR(data));
+        const score = r.name ? 1 + r.nameConf / 100 + (r.title ? 0.4 : 0) + (r.org ? 0.6 : 0) - Math.abs(deg) / 60 : 0;
+        if (!best || score > best.score) best = { ...r, score, box: r.nameBox ? unrotateBox(r.nameBox, deg, src, img) : null, deg };
+        if (r.name && (r.org || r.title) && r.nameConf >= 75) break; // a clear name plus an organization: good enough
+      }
+      return best;
+    }
+
+    /* Public-info lookup core.
+       Who they are: OpenAlex (research profiles), Wikipedia (notable people), GitHub (engineers and company people).
+       Where they work and worked: ORCID job history, Wikidata employers, OpenAlex affiliation years, GitHub company.
+       Matching logic is pure; network calls go through a `get(url, init)` you pass in, so it can be tested offline. */
+
+    const NAME_SMALL = new Set(["de", "da", "del", "der", "van", "von", "la", "le", "di", "du", "bin", "al"]);
+    const ORG_STOP = new Set(["of", "the", "and", "at", "for", "in", "inc", "llc", "ltd", "corp", "corporation", "company", "co",
+      "university", "univ", "institute", "college", "school", "department", "dept", "center", "centre", "lab", "labs",
+      "laboratory", "laboratories", "group", "usa", "us", "united", "states", "kingdom"]);
+    // Common short forms on badges that the directories spell out.
+    const ORG_ALIAS = {
+      "georgia tech": "georgia institute of technology", "gatech": "georgia institute of technology",
+      "mit": "massachusetts institute of technology", "cmu": "carnegie mellon university", "caltech": "california institute of technology",
+      "uc berkeley": "university of california berkeley", "berkeley": "university of california berkeley",
+      "ucla": "university of california los angeles", "ucsd": "university of california san diego", "uiuc": "university of illinois urbana champaign",
+      "nyu": "new york university", "usc": "university of southern california", "upenn": "university of pennsylvania", "penn": "university of pennsylvania",
+      "eth": "eth zurich", "epfl": "ecole polytechnique federale de lausanne", "ut austin": "university of texas at austin",
+      "umich": "university of michigan", "uw": "university of washington", "bell labs": "bell labs",
+    };
+
+    const fold = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+    const nameTokens = (s) => fold(s).replace(/\([^)]*\)/g, " ").replace(/[^a-z\s-]/g, "").split(/[\s-]+/).filter(Boolean);
+    function orgTokens(s) {
+      const f = fold(s).replace(/\([^)]*\)/g, " ").replace(/&/g, " and ").replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+      return (ORG_ALIAS[f] || f).split(" ").filter((t) => t && !ORG_STOP.has(t));
+    }
+    const acronym = (s) => String(s || "").replace(/\([^)]*\)/g, "").split(/[\s,\-]+/)
+      .filter((w) => w && !/^(of|the|and|at|for|in|de)$/i.test(w)).map((w) => w[0]).join("").toUpperCase();
+    const cleanOrg = (s) => String(s || "").replace(/^@/, "").replace(/\s*\((United States|United Kingdom|Canada|Germany|France|China|India|Japan|Switzerland)\)\s*$/i, "").replace(/[,;]+$/, "").trim();
+
+    // 0 = different person, 1 = same first and last name. Handles "C. Shannon", middle names and hyphenated surnames.
+    function nameScore(query, candidate) {
+      const a = nameTokens(query).filter((t, i) => i === 0 || !NAME_SMALL.has(t));
+      const b = nameTokens(candidate);
+      if (a.length < 2 || !b.length) return 0;
+      const last = a[a.length - 1], first = a[0], cf = b[0];
+      if (b[b.length - 1] !== last && !b.slice(1).includes(last)) return 0;
+      let f = 0.2;
+      if (cf === first) f = 1;
+      else if (b.includes(first)) f = 0.8;
+      else if (cf.length > 2 && (first.startsWith(cf) || cf.startsWith(first))) f = 0.75;
+      else if (cf.length === 1 && cf === first[0]) f = 0.7;
+      return 0.5 + 0.5 * f;
+    }
+    // How well does an organization name match what's printed on the badge? 0..1
+    function orgMatch(badgeOrg, name) {
+      if (!badgeOrg || !name) return 0;
+      const raw = String(badgeOrg).trim();
+      if (/^[A-Z&]{2,6}$/.test(raw) && acronym(name) === raw && !ORG_ALIAS[raw.toLowerCase()]) return 0.85;
+      const q = orgTokens(badgeOrg), c = orgTokens(cleanOrg(name));
+      if (!q.length || !c.length) return 0;
+      const hit = q.filter((t) => c.some((u) => u === t || (t.length >= 3 && u.startsWith(t)))).length;
+      return hit === q.length ? 0.85 : 0;
+    }
+    const sameOrg = (a, b) => orgMatch(a, b) > 0.8 || orgMatch(b, a) > 0.8;
+    const institutions = (a) => {
+      const seen = new Map();
+      (a.last_known_institutions || []).forEach((i) => i && seen.set(i.id, { ...i, last: true }));
+      (a.affiliations || []).forEach((x) => x && x.institution && !seen.has(x.institution.id) && seen.set(x.institution.id, { ...x.institution, last: false }));
+      return [...seen.values()];
+    };
+    // Evidence that an OpenAlex author works at the badge's organization.
+    function orgEvidence(author, badgeOrg, instIds) {
+      if (!badgeOrg) return 0;
+      let best = 0;
+      for (const i of institutions(author)) {
+        if (instIds.includes(i.id)) best = Math.max(best, i.last ? 1 : 0.9);
+        else best = Math.max(best, orgMatch(badgeOrg, i.display_name) * (i.last ? 1 : 0.95));
+      }
+      return best;
+    }
+    // Does a Wikipedia lead mention one of the author's institutions? Used to tie the two sources to the same person.
+    function mentionedIn(text, author) {
+      const t = " " + fold(text).replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ") + " ";
+      return institutions(author).some((i) => {
+        const toks = orgTokens(i.display_name);
+        return toks.length > 0 && toks.every((k) => t.includes(" " + k + " "));
+      });
+    }
+
+    function rankAuthors(authors, badge, instIds) {
+      return (authors || [])
+        .map((a) => {
+          const ns = Math.max(nameScore(badge.name, a.display_name), ...(a.display_name_alternatives || []).map((n) => nameScore(badge.name, n)));
+          const oe = orgEvidence(a, badge.org, instIds);
+          return { a, ns, oe, score: ns * 2 + oe * 2 + Math.log10(1 + (a.works_count || 0)) * 0.12 };
+        })
+        .filter((x) => x.ns >= 0.85)
+        .sort((x, y) => y.score - x.score);
+    }
+    function rankGitHub(users, badge) {
+      return (users || [])
+        .filter(Boolean)
+        .map((u) => ({ u, ns: nameScore(badge.name, u.name || ""), oe: orgMatch(badge.org, cleanOrg(u.company)) }))
+        .filter((x) => x.ns >= 0.85)
+        .sort((x, y) => y.oe - x.oe || (y.u.followers || 0) - (x.u.followers || 0));
+    }
+    const stripParen = (s) => String(s || "").replace(/\s*\([^)]*\)\s*$/, "");
+    function pickWikiPage(pages, name) {
+      return (pages || [])
+        .slice()
+        .sort((a, b) => (a.index || 0) - (b.index || 0))
+        .find((p) => !(p.pageprops && "disambiguation" in p.pageprops) && nameScore(name, stripParen(p.title)) >= 0.85) || null;
+    }
+
+    /* ---------- Job history from each source, normalized to {org, role, start, end, current, src} ---------- */
+    const yearOf = (v) => { const m = String(v || "").match(/(\d{4})/); return m ? Number(m[1]) : null; };
+    function jobsFromOrcid(json) {
+      return ((json && json["affiliation-group"]) || []).flatMap((g) => (g.summaries || []).map((s) => s["employment-summary"]).filter(Boolean))
+        .map((s) => ({
+          org: cleanOrg(s.organization && s.organization.name), role: s["role-title"] || "",
+          start: yearOf(s["start-date"] && s["start-date"].year && s["start-date"].year.value),
+          end: yearOf(s["end-date"] && s["end-date"].year && s["end-date"].year.value),
+          current: !s["end-date"], src: "ORCID",
+        }))
+        .filter((j) => j.org);
+    }
+    function jobsFromWikidata(entity, labels) {
+      const claims = (entity && entity.claims && entity.claims.P108) || [];
+      const q = (c, p) => { const x = c.qualifiers && c.qualifiers[p] && c.qualifiers[p][0]; return x && x.datavalue ? yearOf(x.datavalue.value.time) : null; };
+      return claims.filter((c) => c.rank !== "deprecated" && c.mainsnak && c.mainsnak.datavalue)
+        .map((c) => {
+          const id = c.mainsnak.datavalue.value.id;
+          return { org: labels[id] || "", role: "", start: q(c, "P580"), end: q(c, "P582"), current: !q(c, "P582") && !(entity.claims.P570), src: "Wikidata" };
+        })
+        .filter((j) => j.org);
+    }
+    function jobsFromOpenAlex(a, thisYear) {
+      return (a && a.affiliations || []).filter((x) => x.institution && x.years && x.years.length).map((x) => {
+        const ys = x.years.map(Number);
+        const end = Math.max(...ys);
+        return { org: cleanOrg(x.institution.display_name), role: "", start: Math.min(...ys), end, current: end >= thisYear - 1, src: "OpenAlex", type: x.institution.type };
+      });
+    }
+    // Where they are now, and where they were before. The badge is the source of truth for "now".
+    function careerFrom(badge, jobs, thisYear) {
+      const all = jobs.filter((j) => j.org);
+      const nowOrg = badge.org || (all.filter((j) => j.current).sort((x, y) => (y.start || 0) - (x.start || 0))[0] || {}).org || "";
+      const atNow = all.filter((j) => nowOrg && sameOrg(nowOrg, j.org));
+      // Prefer a dated source with a job title: ORCID, then Wikidata, then publication years.
+      const rank = { ORCID: 0, Wikidata: 1, GitHub: 2, OpenAlex: 3 };
+      const now = atNow.slice().sort((x, y) => rank[x.src] - rank[y.src] || (y.start || 0) - (x.start || 0))[0] || null;
+      const before = [];
+      // Earlier jobs elsewhere. Publication affiliations linger after a move, so OpenAlex entries count even if recent,
+      // but a dated job from ORCID or Wikidata wins over OpenAlex for the same organization.
+      const recency = (x, y) => (y.end || y.start || 0) - (x.end || x.start || 0);
+      const earlier = all.filter((j) => !atNow.includes(j) && (!j.current || j.src === "OpenAlex"));
+      [...earlier.filter((j) => j.src !== "OpenAlex").sort(recency), ...earlier.filter((j) => j.src === "OpenAlex").sort(recency)]
+        .forEach((j) => { if (!before.some((b) => sameOrg(b.org, j.org)) && !(nowOrg && sameOrg(nowOrg, j.org))) before.push(j); });
+      before.sort(recency);
+      return {
+        org: nowOrg,
+        role: badge.title || (now && now.role) || "",
+        since: now && now.src !== "OpenAlex" ? now.start : null, // publication years are too rough for "since"
+        before: before.slice(0, 2),
+        thisYear,
+      };
+    }
+
+    function goodWork(w) {
+      const t = String(w.display_name || "");
+      return t.length > 8 && !/^(erratum|correction|corrigendum|retraction|front matter|back matter|editorial board|table of contents|index|preface)\b/i.test(t)
+        && (!w.type || /^(article|preprint|review|book-chapter|book|dissertation|proceedings-article)$/.test(w.type));
+    }
+    const shortTitle = (t, n = 14) => {
+      const w = String(t).replace(/\s+/g, " ").trim().split(" ");
+      return w.length > n ? w.slice(0, n).join(" ").replace(/[,:;.\-]+$/, "") + "…" : w.join(" ");
+    };
+    const fmtNum = (n) => Number(n || 0).toLocaleString("en-US");
+    const firstSentences = (s, max = 320) => {
+      const parts = String(s || "").replace(/\s+/g, " ").match(/[^.!?]+[.!?]+(\s|$)/g) || [String(s || "")];
+      let out = "";
+      for (const p of parts) { if ((out + p).length > max && out) break; out += p; }
+      return out.trim();
+    };
+    const monthYear = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString("en-US", { month: "short", year: "numeric" }); };
+    const span = (j) => (j.start && j.end && j.start !== j.end ? `${j.start}–${j.end}` : j.end || j.start || "");
+
+    /* Builds what the page shows and says.
+       c = { oa, wiki, gh, status } plus enrichment { works, repos, jobs } */
+    function buildProfile({ badge, status, oa, wiki, gh, works, repos, jobs, thisYear = new Date().getFullYear() }) {
+      const a = oa && oa.a, u = gh && gh.u;
+      const allJobs = [...(jobs || []), ...jobsFromOpenAlex(a, thisYear)];
+      if (u && u.company) allJobs.push({ org: cleanOrg(u.company), role: "", start: null, end: null, current: true, src: "GitHub" });
+      const career = careerFrom(badge, allJobs, thisYear);
+      const topics = a ? (a.topics || []).slice(0, 3).map((t) => t.display_name) : [];
+      const paper = (works || []).find(goodWork) || null;
+      const repo = (repos || []).find((r) => !r.fork && !r.archived && r.name !== (u && u.login)) || null;
+      const name = badge.name;
+
+      // The newest piece of public work, whatever kind it is.
+      const paperDate = paper ? (paper.publication_date ? new Date(paper.publication_date) : new Date(`${paper.publication_year || 1900}-07-01`)) : null;
+      const repoDate = repo && repo.pushed_at ? new Date(repo.pushed_at) : null;
+      const latest = paperDate && repoDate ? (repoDate >= paperDate ? "repo" : "paper") : repoDate ? "repo" : paperDate ? "paper" : "";
+
+      const roleLine = [career.role, career.org].filter(Boolean).join(", ");
+      const headline = (wiki && wiki.description) || (u && u.bio && !roleLine ? u.bio : "") || roleLine || "";
+      const facts = [];
+      const nowText = [career.role, career.org].filter(Boolean).join(" at ") + (career.since ? ` · since ${career.since}` : "");
+      if (career.org && (career.since || headline !== roleLine)) facts.push({ k: "Now", v: nowText });
+      // Where the profile itself places them, when that isn't the badge's organization (helps judge a possible match).
+      const listed = [...(a ? (a.last_known_institutions || []).map((i) => cleanOrg(i.display_name)) : []), ...(u && u.company ? [cleanOrg(u.company)] : [])]
+        .filter((o, i, arr) => o && arr.indexOf(o) === i && !(career.org && sameOrg(career.org, o)));
+      if (listed.length) facts.push({ k: "Profile lists", v: listed.slice(0, 2).join("; ") });
+      if (career.before.length) facts.push({ k: "Before", v: career.before.map((j) => `${j.role ? j.role + ", " : ""}${j.org}${span(j) ? ` (${span(j)})` : ""}`).join("; ") });
+      if (repo) facts.push({ k: "Latest project", v: `${repo.name}${repo.description ? `: ${shortTitle(repo.description, 16)}` : ""}${repoDate ? ` (updated ${monthYear(repo.pushed_at)})` : ""}`, href: repo.html_url });
+      if (paper) facts.push({ k: "Latest paper", v: `${shortTitle(paper.display_name, 18)}${paper.publication_year ? ` (${paper.publication_year})` : ""}`, href: paper.doi || paper.id });
+      if (u && u.bio && headline !== u.bio) facts.push({ k: "GitHub bio", v: shortTitle(u.bio, 24) });
+      if (a && a.works_count) facts.push({ k: "Publications", v: `${fmtNum(a.works_count)} · ${fmtNum(a.cited_by_count)} citations${a.summary_stats && a.summary_stats.h_index ? ` · h-index ${a.summary_stats.h_index}` : ""}` });
+
+      const sources = [];
+      if (a) sources.push({ label: "OpenAlex", href: a.id });
+      if (a && a.orcid) sources.push({ label: "ORCID", href: a.orcid });
+      if (u) sources.push({ label: "GitHub", href: u.html_url });
+      if (wiki) sources.push({ label: "Wikipedia", href: wiki.fullurl || `https://en.wikipedia.org/wiki/${encodeURIComponent(wiki.title.replace(/ /g, "_"))}` });
+
+      // The spoken brief: current role first, then career, then the newest work. About ten seconds.
+      const say = [];
+      if (status === "name-only") say.push("Possible match, not confirmed.");
+      say.push(`${name}${career.role && career.org ? `, ${career.role} at ${career.org}` : career.org ? `, at ${career.org}` : career.role ? `, ${career.role}` : ""}.`);
+      const prev = career.before[0];
+      if (career.since && career.since >= thisYear - 2) say.push(`Joined in ${career.since}${prev ? `, after ${prev.org}` : ""}.`);
+      else if (career.since) say.push(`${career.org.split(" ").length <= 3 ? `At ${career.org}` : "There"} since ${career.since}${prev ? `, previously at ${prev.org}` : ""}.`);
+      else if (prev) say.push(`Previously at ${prev.org}.`);
+      if (wiki && wiki.description) say.push(stripParen(wiki.description).replace(/\s*\(.*?\)/g, "").replace(/^./, (c) => c.toUpperCase()) + ".");
+      if (latest === "repo") say.push(`Latest project: ${repo.name.replace(/[-_]+/g, " ")}${repo.description ? `, ${shortTitle(repo.description, 10).replace(/[.…]+$/, "").replace(/^\p{Lu}(?=\p{Ll})/u, (c) => c.toLowerCase())}` : ""}.`);
+      if (latest === "paper") say.push(`Latest paper: ${shortTitle(paper.display_name, 12)}${paper.publication_year ? `, ${paper.publication_year}` : ""}.`);
+      if (topics.length && say.join(" ").split(" ").length < 34) say.push(`Works on ${topics[0].toLowerCase()}.`);
+      if (status === "badge-only") say.push("No public profile found, so ask what they're working on.");
+
+      return {
+        name, status, facts, topics, sources, headline,
+        summary: wiki && wiki.extract ? firstSentences(wiki.extract) : "",
+        brief: say.join(" ").replace(/\.\./g, ".").replace(/\s+/g, " ").trim(),
+      };
+    }
+
+    /* ---------- Network ---------- */
+    const OA = "https://api.openalex.org";
+    const oaKey = (k) => (k ? `&api_key=${encodeURIComponent(k)}` : "");
+
+    /* Finds everyone who could be this person. Returns { status, primary, others, errors }.
+       A candidate is { oa, wiki, gh, status }: one person, possibly seen in several sources. */
+    async function findPerson(badge, { get, openAlexKey = "" }) {
+      const key = oaKey(openAlexKey);
+      const AF = "id,display_name,display_name_alternatives,orcid,works_count,cited_by_count,summary_stats,last_known_institutions,affiliations,topics";
+      const wikiUrl = (q) => "https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1" +
+        `&generator=search&gsrnamespace=0&gsrlimit=6&gsrsearch=${encodeURIComponent(q)}` +
+        "&prop=extracts%7Cdescription%7Cpageprops%7Cinfo&exintro=1&explaintext=1&exchars=1200&exlimit=max&ppprop=disambiguation%7Cwikibase_item&inprop=url";
+      const errors = [];
+      const settle = (p, src) => p.then((v) => v, (e) => { errors.push({ src, status: e && e.status }); return null; });
+
+      async function wikiFind() {
+        const quoted = `"${badge.name}"`;
+        if (badge.org) {
+          const r = await get(wikiUrl(`${quoted} ${badge.org}`));
+          const p = pickWikiPage(r && r.query && r.query.pages, badge.name);
+          if (p) return { page: p, confirmed: true };
+        }
+        const r = await get(wikiUrl(quoted));
+        const p = pickWikiPage(r && r.query && r.query.pages, badge.name);
+        return p ? { page: p, confirmed: false } : null;
+      }
+      // GitHub: search by name, then read the top profiles for their company field. Unauthenticated: 10 searches/min per visitor.
+      async function ghFind() {
+        const s = await get(`https://api.github.com/search/users?q=${encodeURIComponent(`${badge.name} in:name type:user`)}&per_page=5`);
+        const logins = ((s && s.items) || []).slice(0, 3).map((i) => i.login);
+        const users = await Promise.all(logins.map((l) => get(`https://api.github.com/users/${encodeURIComponent(l)}`).catch(() => null)));
+        return rankGitHub(users, badge);
+      }
+
+      const [au, inst, wk, gh] = await Promise.all([
+        settle(get(`${OA}/authors?search=${encodeURIComponent(badge.name)}&per_page=10&select=${AF}${key}`), "openalex"),
+        badge.org ? settle(get(`${OA}/institutions?search=${encodeURIComponent(ORG_ALIAS[fold(badge.org).trim()] || badge.org)}&per_page=3&select=id,display_name${key}`), "openalex") : null,
+        settle(wikiFind(), "wikipedia"),
+        settle(ghFind(), "github"),
+      ]);
+      const instIds = ((inst && inst.results) || []).map((i) => i.id);
+      const ranked = rankAuthors(au && au.results, badge, instIds);
+      const ghRanked = gh || [];
+      const wiki = wk && wk.page;
+
+      // Confirmed = the same name AND the badge's organization, in at least one source.
+      let oa = ranked.find((x) => x.oe >= 0.8) || null;
+      let ghm = ghRanked.find((x) => x.oe >= 0.8) || null;
+      let useWiki = wiki && wk.confirmed ? wiki : null;
+      if (useWiki && !oa) oa = ranked.find((x) => mentionedIn(wiki.extract, x.a)) || null;
+      if (!useWiki && wiki && oa && mentionedIn(wiki.extract, oa.a)) useWiki = wiki;
+      let status = oa || ghm || useWiki ? "confirmed" : "";
+      if (!status) {
+        // Nothing ties a profile to the badge's organization. With an organization on the badge, a bare name match is
+        // more likely someone else, so we brief from the badge and list the candidates instead.
+        if (!badge.org && ranked.length) { oa = ranked[0]; if (wiki && mentionedIn(wiki.extract, oa.a)) useWiki = wiki; status = "name-only"; }
+        else if (!badge.org && wiki) { useWiki = wiki; status = "name-only"; }
+        else if (!badge.org && ghRanked.length) { ghm = ghRanked[0]; status = "name-only"; }
+        else status = "badge-only";
+      }
+      const primary = status === "badge-only" ? null : { oa, wiki: useWiki, gh: ghm, status };
+      const others = [
+        ...ranked.filter((x) => x !== oa).slice(0, 3).map((x) => ({ oa: x, wiki: null, gh: null, status: x.oe >= 0.8 ? "confirmed" : "name-only" })),
+        ...ghRanked.filter((x) => x !== ghm).slice(0, 2).map((x) => ({ oa: null, wiki: null, gh: x, status: x.oe >= 0.8 ? "confirmed" : "name-only" })),
+        ...(wiki && !useWiki ? [{ oa: null, wiki, gh: null, status: "name-only" }] : []),
+      ];
+      return { status, primary, others, errors };
+    }
+
+    /* Fetches the details for one candidate: latest papers, latest public repos, and job history. Every part is optional. */
+    async function enrich(c, { get, openAlexKey = "" }) {
+      const quiet = (p) => p.catch(() => null);
+      const tasks = {};
+      if (c.oa) {
+        const short = String(c.oa.a.id).split("/").pop();
+        const base = `${OA}/works?filter=author.id:${short}&per_page=8&select=id,display_name,publication_year,publication_date,doi,type${oaKey(openAlexKey)}`;
+        tasks.works = quiet(get(base + "&sort=-publication_date").catch((e) =>
+          e && e.status >= 400 && e.status < 500 && e.status !== 429 ? get(base + "&sort=publication_date:desc") : Promise.reject(e)))
+          .then((r) => (r && r.results) || []);
+      }
+      if (c.oa && c.oa.a.orcid) {
+        const id = String(c.oa.a.orcid).split("/").pop();
+        tasks.orcid = quiet(get(`https://pub.orcid.org/v3.0/${encodeURIComponent(id)}/employments`, { headers: { Accept: "application/json" } })).then(jobsFromOrcid);
+      }
+      const qid = c.wiki && c.wiki.pageprops && c.wiki.pageprops.wikibase_item;
+      if (qid) {
+        const WD = "https://www.wikidata.org/w/api.php?format=json&origin=*&action=wbgetentities";
+        tasks.wikidata = quiet((async () => {
+          const ent = ((await get(`${WD}&ids=${qid}&props=claims`)).entities || {})[qid];
+          const ids = [...new Set(((ent && ent.claims && ent.claims.P108) || []).map((x) => x.mainsnak && x.mainsnak.datavalue && x.mainsnak.datavalue.value.id).filter(Boolean))].slice(0, 20);
+          if (!ids.length) return [];
+          const lab = (await get(`${WD}&ids=${ids.join("%7C")}&props=labels&languages=en`)).entities || {};
+          const labels = Object.fromEntries(Object.entries(lab).map(([k, v]) => [k, v.labels && v.labels.en ? v.labels.en.value : ""]));
+          return jobsFromWikidata(ent, labels);
+        })()).then((j) => j || []);
+      }
+      if (c.gh) tasks.repos = quiet(get(`https://api.github.com/users/${encodeURIComponent(c.gh.u.login)}/repos?sort=pushed&per_page=6&type=owner`)).then((r) => r || []);
+      const out = {};
+      await Promise.all(Object.entries(tasks).map(async ([k, p]) => { out[k] = await p; }));
+      return { works: out.works || [], repos: out.repos || [], jobs: [...(out.orcid || []), ...(out.wikidata || [])] };
+    }
+
+    /* Page wiring */
+    const TESSERACT_SRC = "https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js";
+    const LK = CONFIG.LOOKUP || {};
+    const tl = (id) => $("tl-" + id);
+    const tlEar = tl("ear"), tlText = tl("text"), tlStatus = tl("status"), tlPlayBtn = tl("play"), tlPlayLabel = tl("play-label");
+    const tlForm = tl("form"), tlShot = tl("shot"), tlImg = tl("img"), tlReticle = tl("reticle"), tlBar = tl("bar"), tlMsg = tl("msg");
+    const mkCanvas = (w, h) => Object.assign(document.createElement("canvas"), { width: w, height: h });
+    let tlRun = 0, tlUrl = null, tlBrief = "", tlWordTimer = null, tlVoice = false, tlState = null, ocrLog = null, ocrReady = null;
+    const tlCache = new Map();
+
+    tl("wave").innerHTML = Array.from({ length: 72 }, (_, k) =>
+      `<b style="--d:${(-((k * 0.137) % 0.9)).toFixed(2)}s;--h:${(0.3 + 0.7 * Math.abs(Math.sin(k * 1.7))).toFixed(2)}"></b>`).join("");
+    if (!canSpeak) tlPlayBtn.hidden = true;
+    if (LK.OPT_OUT_LINK) { tl("optout").href = LK.OPT_OUT_LINK; tl("optout-wrap").hidden = false; }
+
+    function tlSetEar(state, status) { tlEar.dataset.state = state; tlStatus.textContent = status; }
+    function tlMessage(text) { tlMsg.textContent = text || ""; tlMsg.hidden = !text; }
+    function tlStopVoice() {
+      clearInterval(tlWordTimer);
+      if (tlVoice && canSpeak) window.speechSynthesis.cancel();
+      tlVoice = false; tlPlayBtn.classList.remove("on"); tlPlayLabel.textContent = "Hear it";
+    }
+    function tlWords(text) {
+      tlText.innerHTML = text.split(/\s+/).map((w) => `<span class="w">${esc(w)}</span>`).join(" ");
+      return [...tlText.querySelectorAll(".w")];
+    }
+    function tlHighlight(words, n) { words.forEach((w, k) => { w.classList.toggle("said", k < n); w.classList.toggle("now", k === n - 1); }); }
+    function tlDone(status) {
+      tlText.querySelectorAll(".now").forEach((w) => w.classList.remove("now"));
+      tlSetEar("done", status || (canSpeak ? "Brief finished. Select Hear it to listen." : "Brief finished."));
+    }
+    // Shows the brief word by word, the way it would play in your ear.
+    function tlCaption(text, run) {
+      tlStopVoice();
+      tlBrief = text; tlPlayBtn.disabled = false;
+      const words = tlWords(text);
+      tlSetEar("speaking", "This is what you'd hear through the open-ear speakers");
+      if (reduce) { tlHighlight(words, words.length); tlDone(); return; }
+      let n = 0;
+      tlWordTimer = setInterval(() => {
+        if (run !== tlRun) { clearInterval(tlWordTimer); return; }
+        tlHighlight(words, ++n);
+        if (n >= words.length) { clearInterval(tlWordTimer); setTimeout(() => run === tlRun && tlDone(), 500); }
+      }, 230);
+    }
+    tlPlayBtn.addEventListener("click", () => {
+      if (tlVoice) { tlStopVoice(); tlDone(); return; }
+      if (!canSpeak || !tlBrief) return;
+      const text = tlBrief, words = tlWords(text), starts = [];
+      text.replace(/\S+/g, (m, off) => { starts.push(off); return m; });
+      clearInterval(tlWordTimer);
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = 1.05;
+      u.onboundary = (e) => {
+        if (e.name && e.name !== "word") return;
+        let n = 0;
+        while (n < starts.length && starts[n] <= e.charIndex) n++;
+        tlHighlight(words, n);
+      };
+      u.onend = u.onerror = () => {
+        if (!tlVoice) return;
+        tlVoice = false; tlPlayBtn.classList.remove("on"); tlPlayLabel.textContent = "Hear it";
+        tlHighlight(words, words.length); tlDone();
+      };
+      tlVoice = true; tlPlayBtn.classList.add("on"); tlPlayLabel.textContent = "Stop";
+      tlSetEar("speaking", "Playing out loud on this device");
+      window.speechSynthesis.speak(u);
+      track("try_voice_play");
+    });
+
+    /* Badge reader: Tesseract.js runs in a web worker, so the photo never leaves the browser. Loaded on first use (~3 MB). */
+    function loadScript(src) {
+      return new Promise((ok, fail) => {
+        const s = Object.assign(document.createElement("script"), { src, async: true });
+        s.onload = ok; s.onerror = () => { s.remove(); fail(new Error("Could not load " + src)); };
+        document.head.appendChild(s);
+      });
+    }
+    function getReader() {
+      if (!ocrReady) ocrReady = (async () => {
+        if (!window.Tesseract) await loadScript(TESSERACT_SRC);
+        const w = await window.Tesseract.createWorker("eng", 1, { logger: (m) => ocrLog && ocrLog(m) });
+        await w.setParameters({ tessedit_pageseg_mode: "3" });
+        return w;
+      })().catch((e) => { ocrReady = null; throw e; });
+      return ocrReady;
+    }
+    // Start downloading the reader as soon as someone shows interest, so the first read is quicker.
+    ["pointerenter", "focusin", "touchstart"].forEach((ev) =>
+      $("try").querySelector(".try-card").addEventListener(ev, () => { getReader().catch(() => {}); }, { once: true, passive: true }));
+
+    async function blobToCanvas(blob) {
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.src = url;
+      try { await img.decode(); } catch (e) { URL.revokeObjectURL(url); throw e; }
+      const long = Math.max(img.naturalWidth, img.naturalHeight), k = Math.min(2, 1600 / long);
+      const c = mkCanvas(Math.max(1, Math.round(img.naturalWidth * k)), Math.max(1, Math.round(img.naturalHeight * k)));
+      const x = c.getContext("2d");
+      x.imageSmoothingQuality = "high";
+      x.drawImage(img, 0, 0, c.width, c.height);
+      return { canvas: c, url };
+    }
+    function tlShowPhoto(url) {
+      if (tlUrl && tlUrl !== url) URL.revokeObjectURL(tlUrl);
+      tlUrl = url;
+      tlImg.src = url;
+      tlShot.hidden = false; tl("drop").hidden = true;
+      tl("another").hidden = false; tl("sample").hidden = true; tl("or").hidden = true;
+      tlReticle.hidden = true; tlBar.style.width = "0";
+    }
+    function tlPlaceReticle(box, canvas) {
+      if (!box) { tlReticle.hidden = true; return; }
+      const padX = box.h * 0.35, padY = box.h * 0.3, w = box.w + padX * 2, h = box.h + padY * 2;
+      Object.assign(tlReticle.style, {
+        left: ((box.cx - w / 2) / canvas.width) * 100 + "%", top: ((box.cy - h / 2) / canvas.height) * 100 + "%",
+        width: (w / canvas.width) * 100 + "%", height: (h / canvas.height) * 100 + "%", transform: `rotate(${box.angle}deg)`,
+      });
+      tlReticle.hidden = false;
+    }
+    function tlShowForm(badge, focus) {
+      tlForm.hidden = false;
+      tl("name").value = badge.name || ""; tl("role").value = badge.title || ""; tl("org").value = badge.org || "";
+      if (focus) tl("name").focus({ preventScroll: true });
+    }
+    function tlResetResult() {
+      tl("result").hidden = true; tl("empty").hidden = false;
+      tlText.innerHTML = ""; tlBrief = ""; tlPlayBtn.disabled = true;
+    }
+
+    async function tlRead(blob, method) {
+      const run = ++tlRun;
+      tlStopVoice(); tlResetResult(); tlMessage("");
+      let pic;
+      try { pic = await blobToCanvas(blob); }
+      catch (e) { tlMessage("That image couldn't be opened. Try a JPG or PNG photo."); return; }
+      if (run !== tlRun) { URL.revokeObjectURL(pic.url); return; }
+      tlShowPhoto(pic.url);
+      tlForm.hidden = true;
+      track("try_start", { method });
+      tlShot.classList.add("reading");
+      tlSetEar("scan", window.Tesseract ? "Reading the badge" : "Loading the badge reader (first time only)");
+      try {
+        const reader = await getReader();
+        if (run !== tlRun) return;
+        tlSetEar("scan", "Reading the badge");
+        let pass = 0;
+        ocrLog = (m) => {
+          if (run === tlRun && m.status === "recognizing text") tlBar.style.width = Math.round(((pass + m.progress) / (pass + 1)) * 100) + "%";
+        };
+        const r = await readBadge(pic.canvas, {
+          make: mkCanvas,
+          recognize: async (c) => (await reader.recognize(c, {}, { blocks: true })).data,
+          onPass: (i) => { pass = i; if (i && run === tlRun) tlSetEar("scan", "Straightening the photo and reading again"); },
+        });
+        if (run !== tlRun) return;
+        tlShot.classList.remove("reading"); tlBar.style.width = "0";
+        track("try_read", { method, found: !!r.name, passes: pass + 1, has_org: !!r.org });
+        tlShowForm(r, !r.name);
+        if (!r.name) {
+          tlSetEar("idle", "No name found on that badge");
+          tlMessage("We couldn't find a name. Type it above, or try a closer, straighter photo of the badge.");
+          return;
+        }
+        tlPlaceReticle(r.box, pic.canvas);
+        tlMessage(`Read "${r.name}"${r.org ? ` from ${r.org}` : ""}. Fix anything that's off and select Look up again.`);
+        tlLookup({ name: r.name, title: r.title, org: r.org }, method, run);
+      } catch (e) {
+        if (run !== tlRun) return;
+        console.error(e);
+        tlShot.classList.remove("reading");
+        tlSetEar("idle", "The badge reader didn't load");
+        tlMessage("The badge reader didn't load. Check your connection, or type the name instead.");
+        tlShowForm({}, true);
+      }
+    }
+
+    async function tlGet(url, init = {}) {
+      if (tlCache.has(url)) return tlCache.get(url);
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 10000);
+      try {
+        const res = await fetch(url, { ...init, signal: ctl.signal });
+        if (!res.ok) { const e = new Error("HTTP " + res.status); e.status = res.status; throw e; }
+        const json = await res.json();
+        tlCache.set(url, json);
+        return json;
+      } finally { clearTimeout(timer); }
+    }
+    const optedOut = (name) => (LK.OPT_OUT || []).some((n) => nameScore(name, n) >= 0.85 || fold(n).trim() === fold(name).trim());
+
+    async function tlLookup(badge, method, run = ++tlRun) {
+      badge = { name: tidyName(badge.name.replace(/\s+/g, " ").trim()), title: (badge.title || "").trim(), org: (badge.org || "").trim(), typed: method === "typed" };
+      tlStopVoice(); tlResetResult();
+      if (optedOut(badge.name)) {
+        tlState = { badge, cands: [], current: -1, optout: true, errors: [] };
+        tlRender(run);
+        track("try_lookup", { method, status: "opted_out" });
+        return;
+      }
+      tlSetEar("lookup", `Looking up ${badge.name}`);
+      const opts = { get: tlGet, openAlexKey: LK.OPENALEX_KEY || "" };
+      const res = await findPerson(badge, opts);
+      if (run !== tlRun) return;
+      // Everyone who could be this person: the best match first, then other people with the same name.
+      const cands = [res.primary, ...res.others].filter(Boolean);
+      tlState = { badge, cands, current: res.primary ? 0 : -1, errors: res.errors, opts };
+      await tlRender(run);
+      const pr = res.primary || {};
+      track("try_lookup", { method, status: res.status, openalex: !!pr.oa, wikipedia: !!pr.wiki, github: !!pr.gh, candidates: cands.length, api_errors: res.errors.length });
+    }
+
+    async function tlRender(run) {
+      const { badge, cands, current, errors } = tlState;
+      const c = current >= 0 ? cands[current] : null;
+      if (c && !c.more) {
+        tlSetEar("lookup", "Checking their current role, past jobs and latest work");
+        c.more = await enrich(c, tlState.opts).catch(() => ({}));
+        if (run !== tlRun) return;
+      }
+      const status = tlState.optout ? "badge-only" : c ? c.status : "badge-only";
+      const p = buildProfile({ badge, status, ...(c || {}), ...((c && c.more) || {}) });
+      if (tlState.optout) p.brief = `${badge.name}${badge.title || badge.org ? ", " + [badge.title, badge.org].filter(Boolean).join(" at ") : ""}. This person has opted out of Live lookup.`;
+
+      tl("avatar").textContent = badge.name.split(" ").filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+      tl("who").textContent = badge.name;
+      tl("headline").textContent = p.headline || "No title or organization on the badge";
+      const pill = tl("pill");
+      pill.dataset.s = tlState.optout ? "optout" : status;
+      pill.textContent = tlState.optout ? "Opted out" : { confirmed: "Confirmed match", "name-only": "Possible match", "badge-only": "Badge only" }[status];
+      tl("summary").textContent = p.summary; tl("summary").hidden = !p.summary;
+      const safe = (u) => (/^https:\/\//i.test(u || "") ? u : "");
+      tl("facts").innerHTML = p.facts.map((f) =>
+        `<div><dt>${esc(f.k)}</dt><dd>${safe(f.href) ? `<a href="${esc(f.href)}" target="_blank" rel="noopener">${esc(f.v)}</a>` : esc(f.v)}</dd></div>`).join("");
+      tl("facts").hidden = !p.facts.length;
+      tl("topics").innerHTML = p.topics.map((t) => `<span>${esc(t)}</span>`).join("");
+      const ext = '<svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+      tl("sources").innerHTML = p.sources.filter((s) => safe(s.href)).map((s) => `<a href="${esc(s.href)}" target="_blank" rel="noopener">${esc(s.label)}${ext}</a>`).join("");
+
+      const down = errors.length > 0 && !c;
+      let note;
+      if (tlState.optout) note = "This person asked not to appear in lookups, so nothing was searched.";
+      else if (status === "confirmed") note = "Matched on name and organization in public sources. Check the links before you rely on it.";
+      else if (status === "name-only") note = badge.org
+        ? `This profile doesn't list ${badge.org}, so it may be a different person with the same name.`
+        : "Matched on name only. Add their organization to confirm it's them.";
+      else if (down) note = "The public directories didn't respond, so this brief uses only the badge. Try again in a minute.";
+      else note = `No public profile matched ${badge.org ? `this name at ${badge.org}` : "this name"}. Live lookup checks OpenAlex, Wikipedia and GitHub, and many people, like most recruiters, aren't in any of them. The brief uses what's on the badge.`;
+      tl("note").textContent = note;
+
+      const list = cands.map((x, i) => ({ x, i })).filter((o) => o.i !== current);
+      tl("others").hidden = tlState.optout || (!list.length && current < 0);
+      tl("others-head").textContent = current < 0 ? "Possible matches we couldn't confirm:" : list.length ? "Not them? Other people with this name:" : "Not them?";
+      const label = (x) => x.oa
+        ? [x.oa.a.display_name, [((x.oa.a.last_known_institutions || [])[0] || {}).display_name || "No affiliation listed", `${fmtNum(x.oa.a.works_count)} works on OpenAlex`].join(" · ")]
+        : x.gh ? [x.gh.u.name || x.gh.u.login, `${x.gh.u.company ? cleanOrg(x.gh.u.company) : "No company listed"} · GitHub @${x.gh.u.login}`]
+        : [x.wiki.title, `${x.wiki.description || "Article"} · Wikipedia`];
+      tl("other-list").innerHTML = list.map(({ x, i }) => { const [a, b] = label(x); return `<button type="button" data-cand="${i}">${esc(a)}<small>${esc(b)}</small></button>`; }).join("")
+        + (current >= 0 ? `<button type="button" data-cand="-1">None of these<small>Use only what's on the badge</small></button>` : "");
+
+      tl("empty").hidden = true; tl("result").hidden = false;
+      tlCaption(p.brief, run);
+      if (window.matchMedia("(max-width: 900px)").matches) tl("result").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+    }
+    tl("other-list").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-cand]");
+      if (!b || !tlState) return;
+      tlState.current = Number(b.dataset.cand);
+      track("try_other_match", { pick: tlState.current < 0 ? "badge_only" : "candidate" });
+      tlRender(tlRun);
+    });
+
+    /* Inputs: file picker, drag and drop, paste, sample badge, typing */
+    const tlFile = tl("file"), tlDrop = tl("drop");
+    tlFile.addEventListener("change", () => { const f = tlFile.files && tlFile.files[0]; if (f) tlRead(f, "upload"); tlFile.value = ""; });
+    tlDrop.addEventListener("dragover", (e) => { e.preventDefault(); tlDrop.classList.add("over"); });
+    tlDrop.addEventListener("dragleave", () => tlDrop.classList.remove("over"));
+    tlDrop.addEventListener("drop", (e) => {
+      e.preventDefault(); tlDrop.classList.remove("over");
+      const f = [...(e.dataTransfer.files || [])].find((x) => x.type.startsWith("image/"));
+      if (f) tlRead(f, "drop"); else tlMessage("That isn't an image. Drop a photo of a name badge.");
+    });
+    document.addEventListener("paste", (e) => {
+      const t = document.activeElement;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      const f = [...((e.clipboardData && e.clipboardData.files) || [])].find((x) => x.type.startsWith("image/"));
+      if (!f) return;
+      e.preventDefault();
+      $("try").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      tlRead(f, "paste");
+    });
+    tl("another").addEventListener("click", () => tlFile.click());
+    tl("sample").addEventListener("click", async () => {
+      try { await Promise.all([document.fonts.load("700 40px Inter"), document.fonts.load("500 20px Inter")]); } catch (e) { /* system font is fine */ }
+      const c = mkCanvas(1200, 800);
+      drawBadge(c.getContext("2d"), 1200, 800,
+        { event: "ECE RESEARCH EXPO", name: "Claude Shannon", title: "Professor, MIT", ribbon: "SPEAKER" },
+        { font: "Inter, system-ui, sans-serif", tilt: -2.5 });
+      c.toBlob((b) => b && tlRead(b, "sample"), "image/png");
+    });
+    tl("type").addEventListener("click", () => {
+      tlRun++; tlStopVoice(); tlMessage("");
+      tlShowForm({}, true);
+      track("try_start", { method: "typed" });
+    });
+    tlForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = tl("name").value.trim();
+      if (nameTokens(name).length < 2) { tlMessage("Enter a first and last name, as printed on the badge."); tl("name").focus(); return; }
+      tlMessage("");
+      tlLookup({ name, title: tl("role").value, org: tl("org").value }, tlShot.hidden ? "typed" : "edited");
+    });
+    tl("reset").addEventListener("click", () => {
+      tlRun++; tlStopVoice(); tlResetResult(); tlMessage("");
+      if (tlUrl) { URL.revokeObjectURL(tlUrl); tlUrl = null; }
+      tlImg.removeAttribute("src");
+      tlShot.hidden = true; tlShot.classList.remove("reading"); tlForm.hidden = true; tlForm.reset();
+      tl("drop").hidden = false; tl("another").hidden = true; tl("sample").hidden = false; tl("or").hidden = false;
+      tlSetEar("idle", "Upload a badge to hear who it is.");
+    });
+
+  }
 
   /* ---------- FAQ + footer ---------- */
   document.querySelectorAll(".faq details").forEach((d, i) =>
